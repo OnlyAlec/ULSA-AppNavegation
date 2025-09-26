@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/mainMenuFragment">
+
+    <fragment
+        android:id="@+id/mainMenuFragment"
+        android:name="com.aleculsa.nnkc.MainMenuFragment"
+        android:label="fragment_main_menu"
+        tools:layout="@layout/fragment_main_menu" >
+        <action
+            android:id="@+id/action_mainMenuFragment_to_eduardoProfileFragment"
+            app:destination="@id/eduardoProfileFragment" />
+        <action
+            android:id="@+id/action_mainMenuFragment_to_alexisProfileFragment"
+            app:destination="@id/alexisProfileFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/eduardoProfileFragment"
+        android:name="com.aleculsa.nnkc.EduardoProfileFragment"
+        android:label="fragment_eduardo_profile"
+        tools:layout="@layout/fragment_eduardo_profile" />
+    <fragment
+        android:id="@+id/alexisProfileFragment"
+        android:name="com.aleculsa.nnkc.AlexisProfileFragment"
+        android:label="fragment_alexis_profile"
+        tools:layout="@layout/fragment_alexis_profile" />
+</navigation>
