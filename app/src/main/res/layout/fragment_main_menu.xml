@@ -4,58 +4,94 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#EBEBEB"
+    android:background="@color/dark_background"
+    android:padding="24dp"
     tools:context=".MainMenuFragment">
 
+    <!-- Logo with enhanced styling -->
     <ImageView
         android:id="@+id/logoImageView"
-        android:layout_width="150dp"
-        android:layout_height="150dp"
-        android:layout_marginTop="64dp"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:layout_marginTop="80dp"
         android:src="@drawable/nnca"
+        android:scaleType="centerInside"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        android:contentDescription="@string/app_name" />
 
+    <!-- Team name with modern typography -->
     <TextView
         android:id="@+id/teamNameTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="24dp"
         android:text="NNCA"
-        android:textColor="@color/black"
-        android:textSize="24sp"
+        android:textColor="@color/dark_text_primary"
+        android:textSize="32sp"
         android:textStyle="bold"
+        android:letterSpacing="0.05"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/logoImageView" />
 
-    <Button
-        android:id="@+id/eduardoButton"
-        android:layout_width="0dp"
+    <!-- Subtitle for better context -->
+    <TextView
+        android:id="@+id/subtitleTextView"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="32dp"
-        android:layout_marginEnd="32dp"
-        android:layout_marginBottom="16dp"
-        android:backgroundTint="#000000"
-        android:text="Eduardo Carreño"
-        android:textColor="@color/white"
-        app:layout_constraintBottom_toTopOf="@+id/alexisButton"
+        android:layout_marginTop="8dp"
+        android:text="Selecciona un perfil"
+        android:textColor="@color/dark_text_secondary"
+        android:textSize="14sp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/teamNameTextView" />
 
-    <Button
-        android:id="@+id/alexisButton"
+    <!-- Button container for better organization -->
+    <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="32dp"
-        android:layout_marginEnd="32dp"
-        android:layout_marginBottom="64dp"
-        android:backgroundTint="#009688"
-        android:text="Alexis Chacon"
-        android:textColor="@color/white"
+        android:orientation="vertical"
+        android:layout_marginTop="48dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/subtitleTextView"
+        app:layout_constraintVertical_bias="0.4">
+
+        <!-- Eduardo Button with modern styling -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/eduardoButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginBottom="16dp"
+            android:text="Eduardo Carreño"
+            android:textSize="16sp"
+            android:textColor="@color/white"
+            android:letterSpacing="0.02"
+            app:backgroundTint="@color/dark_accent_1"
+            app:cornerRadius="12dp"
+            app:elevation="0dp"
+            app:rippleColor="@color/dark_primary"
+            style="@style/Widget.Material3.Button.ElevatedButton" />
+
+        <!-- Alexis Button with modern styling -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/alexisButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Alexis Chacon"
+            android:textSize="16sp"
+            android:textColor="@color/white"
+            android:letterSpacing="0.02"
+            app:backgroundTint="@color/dark_secondary_variant"
+            app:cornerRadius="12dp"
+            app:elevation="0dp"
+            app:rippleColor="@color/dark_secondary"
+            style="@style/Widget.Material3.Button.ElevatedButton" />
+
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
