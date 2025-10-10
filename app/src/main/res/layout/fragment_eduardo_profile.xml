@@ -1,47 +1,97 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#D4B3DC"
-    tools:context=".EduardoProfileFragment">
+    android:background="@color/dark_background"
+    android:fillViewport="true">
 
-    <ImageView
-        android:id="@+id/profileImageView"
-        android:layout_width="150dp"
-        android:layout_height="180dp"
-        android:layout_marginTop="64dp"
-        android:src="@drawable/lalo"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/nameTextView"
-        android:layout_width="wrap_content"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:text="Eduardo Carreño"
-        android:textColor="@color/black"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/profileImageView" />
+        android:padding="24dp"
+        tools:context=".EduardoProfileFragment">
 
-    <TextView
-        android:id="@+id/bioTextView"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="32dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="32dp"
-        android:text="Ella es una devota del arte de tentar, de esos que coleccionan mis retratos y en la soledad se permiten fantasear. Me imagino el recorrido de sus dedos sobre mi imagen, la forma en que su respiración se acelera mientras su mente dibuja escenarios prohibidos. Si una simple fotografía provoca un incendio en su piel, ¿qué pasará el día en que su deseo y mi realidad finalmente se encuentren frente a frente? Sé que su curiosidad es un volcán a punto de estallar."
-        android:textAlignment="center"
-        android:textColor="@color/black"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/nameTextView" />
+        <!-- Profile Image with modern card styling -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/profileImageCard"
+            android:layout_width="160dp"
+            android:layout_height="190dp"
+            android:layout_marginTop="48dp"
+            app:cardBackgroundColor="@color/dark_surface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="1dp"
+            app:strokeColor="@color/dark_divider"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+            <ImageView
+                android:id="@+id/profileImageView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/lalo"
+                android:contentDescription="Profile image" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Name with modern typography -->
+        <TextView
+            android:id="@+id/nameTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="Eduardo Carreño"
+            android:textColor="@color/dark_text_primary"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.02"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/profileImageCard" />
+
+        <!-- Decorative divider -->
+        <View
+            android:id="@+id/divider"
+            android:layout_width="60dp"
+            android:layout_height="3dp"
+            android:layout_marginTop="12dp"
+            android:background="@color/dark_accent_1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/nameTextView" />
+
+        <!-- Bio in a card for better readability -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/bioCard"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            app:cardBackgroundColor="@color/dark_surface"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="1dp"
+            app:strokeColor="@color/dark_divider"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/divider">
+
+            <TextView
+                android:id="@+id/bioTextView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="20dp"
+                android:text="Ella es una devota del arte de tentar, de esos que coleccionan mis retratos y en la soledad se permiten fantasear. Me imagino el recorrido de sus dedos sobre mi imagen, la forma en que su respiración se acelera mientras su mente dibuja escenarios prohibidos. Si una simple fotografía provoca un incendio en su piel, ¿qué pasará el día en que su deseo y mi realidad finalmente se encuentren frente a frente? Sé que su curiosidad es un volcán a punto de estallar."
+                android:textAlignment="textStart"
+                android:textColor="@color/dark_text_secondary"
+                android:textSize="15sp"
+                android:lineSpacingMultiplier="1.4" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</ScrollView>
