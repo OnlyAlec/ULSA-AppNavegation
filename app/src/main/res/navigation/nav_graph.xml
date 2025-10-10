@@ -16,6 +16,9 @@
         <action
             android:id="@+id/action_mainMenuFragment_to_alexisProfileFragment"
             app:destination="@id/alexisProfileFragment" />
+        <action
+            android:id="@+id/action_mainMenuFragment_to_httpRequestsFragment"
+            app:destination="@id/httpRequestsFragment" />
     </fragment>
     <fragment
         android:id="@+id/eduardoProfileFragment"
@@ -27,4 +30,9 @@
         android:name="com.aleculsa.nnkc.AlexisProfileFragment"
         android:label="fragment_alexis_profile"
         tools:layout="@layout/fragment_alexis_profile" />
+    <fragment
+        android:id="@+id/httpRequestsFragment"
+        android:name="com.aleculsa.nnkc.HttpRequestsFragment"
+        android:label="fragment_http_requests"
+        tools:layout="@layout/fragment_http_requests" />
 </navigation>

@@ -5,93 +5,248 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/dark_background"
-    android:padding="24dp"
     tools:context=".MainMenuFragment">
 
-    <!-- Logo with enhanced styling -->
-    <ImageView
-        android:id="@+id/logoImageView"
-        android:layout_width="120dp"
-        android:layout_height="120dp"
-        android:layout_marginTop="80dp"
-        android:src="@drawable/nnca"
-        android:scaleType="centerInside"
+    <!-- Decorative top bar -->
+    <View
+        android:id="@+id/topBar"
+        android:layout_width="0dp"
+        android:layout_height="3dp"
+        android:background="@color/dark_primary"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:contentDescription="@string/app_name" />
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Logo card with enhanced styling -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/logoCard"
+        android:layout_width="140dp"
+        android:layout_height="140dp"
+        android:layout_marginTop="60dp"
+        app:cardBackgroundColor="@color/dark_surface"
+        app:cardCornerRadius="70dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="2dp"
+        app:strokeColor="@color/dark_primary"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/topBar">
+
+        <ImageView
+            android:id="@+id/logoImageView"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:layout_gravity="center"
+            android:src="@drawable/nnca"
+            android:scaleType="centerInside"
+            android:contentDescription="@string/app_name" />
+
+    </com.google.android.material.card.MaterialCardView>
 
     <!-- Team name with modern typography -->
     <TextView
         android:id="@+id/teamNameTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="20dp"
         android:text="NNCA"
         android:textColor="@color/dark_text_primary"
-        android:textSize="32sp"
+        android:textSize="36sp"
         android:textStyle="bold"
-        android:letterSpacing="0.05"
+        android:letterSpacing="0.1"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/logoImageView" />
+        app:layout_constraintTop_toBottomOf="@+id/logoCard" />
 
-    <!-- Subtitle for better context -->
+    <!-- Subtitle with accent line -->
+    <View
+        android:id="@+id/accentLine"
+        android:layout_width="80dp"
+        android:layout_height="2dp"
+        android:layout_marginTop="8dp"
+        android:background="@color/dark_secondary"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/teamNameTextView" />
+
     <TextView
         android:id="@+id/subtitleTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="Selecciona un perfil"
+        android:text="Navegación Principal"
         android:textColor="@color/dark_text_secondary"
-        android:textSize="14sp"
+        android:textSize="13sp"
+        android:letterSpacing="0.05"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/teamNameTextView" />
+        app:layout_constraintTop_toBottomOf="@+id/accentLine" />
 
-    <!-- Button container for better organization -->
-    <LinearLayout
+    <!-- Grid layout for buttons -->
+    <androidx.gridlayout.widget.GridLayout
+        android:id="@+id/buttonGrid"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:layout_marginTop="48dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="40dp"
+        app:columnCount="2"
+        app:rowCount="2"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/subtitleTextView"
-        app:layout_constraintVertical_bias="0.4">
+        app:layout_constraintVertical_bias="0.35">
 
-        <!-- Eduardo Button with modern styling -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/eduardoButton"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginBottom="16dp"
-            android:text="Eduardo Carreño"
-            android:textSize="16sp"
-            android:textColor="@color/white"
-            android:letterSpacing="0.02"
-            app:backgroundTint="@color/dark_accent_1"
-            app:cornerRadius="12dp"
-            app:elevation="0dp"
-            app:rippleColor="@color/dark_primary"
-            style="@style/Widget.Material3.Button.ElevatedButton" />
+        <!-- Eduardo Card Button -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/eduardoCard"
+            android:layout_width="0dp"
+            android:layout_height="140dp"
+            android:layout_margin="8dp"
+            app:layout_columnWeight="1"
+            app:cardBackgroundColor="@color/dark_surface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="1dp"
+            app:strokeColor="@color/dark_accent_1">
 
-        <!-- Alexis Button with modern styling -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/alexisButton"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:text="Alexis Chacon"
-            android:textSize="16sp"
-            android:textColor="@color/white"
-            android:letterSpacing="0.02"
-            app:backgroundTint="@color/dark_secondary_variant"
-            app:cornerRadius="12dp"
-            app:elevation="0dp"
-            app:rippleColor="@color/dark_secondary"
-            style="@style/Widget.Material3.Button.ElevatedButton" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="16dp">
 
-    </LinearLayout>
+                <View
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:background="@drawable/ic_launcher_foreground"
+                    android:backgroundTint="@color/dark_accent_1" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Eduardo"
+                    android:textColor="@color/dark_text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Perfil"
+                    android:textColor="@color/dark_text_secondary"
+                    android:textSize="12sp" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Alexis Card Button -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/alexisCard"
+            android:layout_width="0dp"
+            android:layout_height="140dp"
+            android:layout_margin="8dp"
+            app:layout_columnWeight="1"
+            app:cardBackgroundColor="@color/dark_surface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="1dp"
+            app:strokeColor="@color/dark_accent_2">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="16dp">
+
+                <View
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:background="@drawable/ic_launcher_foreground"
+                    android:backgroundTint="@color/dark_accent_2" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Alexis"
+                    android:textColor="@color/dark_text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Perfil"
+                    android:textColor="@color/dark_text_secondary"
+                    android:textSize="12sp" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- HTTP Requests Card Button -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/httpRequestsCard"
+            android:layout_width="0dp"
+            android:layout_height="140dp"
+            android:layout_margin="8dp"
+            app:layout_columnWeight="1"
+            app:layout_columnSpan="2"
+            app:cardBackgroundColor="@color/dark_surface_variant"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="1dp"
+            app:strokeColor="@color/dark_divider">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:padding="16dp">
+
+                <View
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:background="@drawable/ic_launcher_foreground"
+                    android:backgroundTint="@color/dark_secondary" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Peticiones HTTP"
+                        android:textColor="@color/dark_text_primary"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Consumir APIs"
+                        android:textColor="@color/dark_text_secondary"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </androidx.gridlayout.widget.GridLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

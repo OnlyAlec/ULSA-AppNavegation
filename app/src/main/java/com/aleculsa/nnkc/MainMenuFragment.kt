@@ -25,12 +25,16 @@ class MainMenuFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.eduardoButton.setOnClickListener {
+        binding.eduardoCard.setOnClickListener {
             findNavController().navigate(R.id.action_mainMenuFragment_to_eduardoProfileFragment)
         }
 
-        binding.alexisButton.setOnClickListener {
+        binding.alexisCard.setOnClickListener {
             findNavController().navigate(R.id.action_mainMenuFragment_to_alexisProfileFragment)
+        }
+
+        binding.httpRequestsCard.setOnClickListener {
+            findNavController().navigate(R.id.action_mainMenuFragment_to_httpRequestsFragment)
         }
     }
 
